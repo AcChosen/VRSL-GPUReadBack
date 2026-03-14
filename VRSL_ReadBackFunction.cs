@@ -412,11 +412,17 @@ namespace VRSL{
                         // if(dataIntActive[i] != rawdata){
                             if(rawdata >= particlesSystemsThreshold[i])
                             {
-                                particlesSystems[i].Play();
+                                if(!particlesSystems[i].isPlaying)
+                                {
+                                    particlesSystems[i].Play();
+                                }
                             }
                             else if(particlesSystems[i].isPlaying)
                             {
-                                particlesSystems[i].Stop();
+                                if(particlesSystems[i].isPlaying)
+                                {
+                                    particlesSystems[i].Stop();
+                                }
                             }
 
 
